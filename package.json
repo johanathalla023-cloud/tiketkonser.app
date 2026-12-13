@@ -1,0 +1,25 @@
+{
+  "name": "konserku-platform",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev -w @konserku/backend\" \"npm run dev -w @konserku/frontend\"",
+    "build": "npm run build -w @konserku/backend && npm run build -w @konserku/frontend",
+    "typecheck": "npm run typecheck -w @konserku/backend && npm run typecheck -w @konserku/frontend",
+    "lint": "npm run lint -w @konserku/backend && npm run lint -w @konserku/frontend",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.17.0",
+    "concurrently": "^9.1.2",
+    "eslint": "^9.17.0",
+    "eslint-config-next": "^16.5.1",
+    "globals": "^15.14.0",
+    "prettier": "^3.4.2",
+    "typescript-eslint": "^8.19.1"
+  }
+}

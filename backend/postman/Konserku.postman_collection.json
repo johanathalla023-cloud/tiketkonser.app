@@ -1,0 +1,77 @@
+{
+  "info": {
+    "name": "Konserku API",
+    "description": "Smoke-test collection for the Konserku modular monolith REST API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:4000/api" },
+    { "key": "eventSlug", "value": "sample-concert" },
+    { "key": "eventId", "value": "1" },
+    { "key": "ticketCode", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": { "method": "GET", "url": "{{baseUrl}}/health" }
+    },
+    {
+      "name": "Browse events",
+      "request": { "method": "GET", "url": "{{baseUrl}}/events?search=&city=" }
+    },
+    {
+      "name": "Event detail",
+      "request": { "method": "GET", "url": "{{baseUrl}}/events/{{eventSlug}}" }
+    },
+    {
+      "name": "Register customer",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"Demo Customer\",\"email\":\"customer@example.com\",\"password\":\"replace-with-a-secure-password\"}"
+        },
+        "url": "{{baseUrl}}/auth/register"
+      }
+    },
+    {
+      "name": "Current user",
+      "request": { "method": "GET", "url": "{{baseUrl}}/auth/me" }
+    },
+    {
+      "name": "Refresh session",
+      "request": { "method": "POST", "url": "{{baseUrl}}/auth/refresh" }
+    },
+    {
+      "name": "Create order",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"event_id\":{{eventId}},\"quantity\":1}" },
+        "url": "{{baseUrl}}/orders"
+      }
+    },
+    {
+      "name": "My tickets",
+      "request": { "method": "GET", "url": "{{baseUrl}}/tickets/mine" }
+    },
+    {
+      "name": "Check in ticket (staff role)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"code\":\"{{ticketCode}}\"}" },
+        "url": "{{baseUrl}}/tickets/check-in"
+      }
+    },
+    {
+      "name": "Organizer dashboard",
+      "request": { "method": "GET", "url": "{{baseUrl}}/admin/overview" }
+    },
+    {
+      "name": "Logout",
+      "request": { "method": "POST", "url": "{{baseUrl}}/auth/logout" }
+    }
+  ]
+}
